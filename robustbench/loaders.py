@@ -1,8 +1,6 @@
 """
 This file is based on the code from https://github.com/pytorch/vision/blob/master/torchvision/datasets/folder.py.
 """
-import pkg_resources
-
 from torchvision.datasets.vision import VisionDataset
 
 import torch
@@ -17,6 +15,8 @@ import sys
 
 
 def make_custom_dataset(root, path_imgs, class_to_idx):
+    import pkg_resources  # broken unless you install setuptools<82
+
     with open(pkg_resources.resource_filename(__name__, path_imgs), 'r') as f:
         fnames = f.readlines()
     images = [(os.path.join(root,
